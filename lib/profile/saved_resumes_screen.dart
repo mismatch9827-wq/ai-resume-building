@@ -1,7 +1,7 @@
 // lib/profile/saved_resumes_screen.dart
 
 import 'package:flutter/material.dart';
-import 'package:rezume_app/profile/resume_detail_screen.dart';  // Fixed import path
+import 'package:rezume_app/profile/resume_detail_screen.dart'; // Fixed import path
 
 class SavedResumesScreen extends StatelessWidget {
   const SavedResumesScreen({super.key});
@@ -102,7 +102,7 @@ class SavedResumesScreen extends StatelessWidget {
       'languages': ['Hindi', 'Odia', 'English'],
     },
     {
-      'title': 'Electrician Profile (Hin)',  // New electrician profile
+      'title': 'Electrician Profile (Hin)', // New electrician profile
       'subtitle': 'Last edited: Oct 21, 2025',
       'fullName': 'सुरेश पटेल',
       'jobTitle': 'इलेक्ट्रीशियन',
@@ -179,20 +179,27 @@ class SavedResumesScreen extends StatelessWidget {
 
           // determine language: prefer resume['languages'] first entry, fallback to parenthetical token
           String language = '';
-          if (resume['languages'] is List && (resume['languages'] as List).isNotEmpty) {
+          if (resume['languages'] is List &&
+              (resume['languages'] as List).isNotEmpty) {
             language = (resume['languages'] as List).first.toString();
           } else {
             final m = RegExp(r'\((.*?)\)').firstMatch(rawTitle);
             if (m != null) {
               final token = m.group(1)!.toLowerCase();
-              if (token.contains('hin') || token.contains('hindi')) language = 'Hindi';
-              else if (token.contains('eng') || token.contains('english')) language = 'English';
-              else if (token.contains('odia') || token.contains('oriya')) language = 'Odia';
-              else language = token[0].toUpperCase() + token.substring(1);
+              if (token.contains('hin') || token.contains('hindi')) {
+                language = 'Hindi';
+              } else if (token.contains('eng') || token.contains('english'))
+                language = 'English';
+              else if (token.contains('odia') || token.contains('oriya'))
+                language = 'Odia';
+              else
+                language = token[0].toUpperCase() + token.substring(1);
             }
           }
 
-          final displayTitle = language.isNotEmpty ? '$baseTitle (${language.trim()})' : baseTitle;
+          final displayTitle = language.isNotEmpty
+              ? '$baseTitle (${language.trim()})'
+              : baseTitle;
 
           // pass a copy with cleaned title so detail screen shows the cleaned value
           final cleanedResume = Map<String, dynamic>.from(resume)

@@ -19,7 +19,7 @@ class _ResumeEditorScreenState extends State<ResumeEditorScreen> {
   ];
 
   int _currentIndex = 0;
-  Map<String, String> _answers = {};
+  final Map<String, String> _answers = {};
   final TextEditingController _answerController = TextEditingController();
 
   bool _isCompleted = false;
@@ -115,8 +115,7 @@ class _ResumeEditorScreenState extends State<ResumeEditorScreen> {
             label: const Text("Download Resume"),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green,
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
